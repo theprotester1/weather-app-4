@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#0a0a16">
+    <title>Aura · Weather you can feel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://api.open-meteo.com">
+</head>
+<body data-weather="clear" data-daylight="day">
+
+<!-- ── Living sky (canvas particles + celestial bodies) ── -->
+<canvas id="sky" aria-hidden="true"></canvas>
+<!-- ── Lightning flash overlay ── -->
+<div id="flash" class="flash" aria-hidden="true"></div>
+
+<div class="app">
+
+    <!-- ── Top bar ── -->
+    <header class="topbar">
+        <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="search-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="searchPlaceholder">
+            <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+        <div class="topbar-right">
+            <button id="sound-toggle" class="btn-sound" title="Sound" aria-pressed="false">
+                <span class="snd-off">🔇</span><span class="snd-on">🔊</span>
+            </button>
+            <div class="lang-switcher">
+                <button class="btn-lang active" data-lang="en">EN</button>
+                <button class="btn-lang" data-lang="fr">FR</button>
+                <button class="btn-lang" data-lang="ar">AR</button>
+            </div>
+            <button id="unit-toggle" class="btn-unit hidden"></button>
+        </div>
+    </header>
+
+    <!-- ── Favorites bar ── -->
+    <div id="favorites-bar" class="favorites-bar hidden"></div>
+
+    <!-- ── Location prompt ── -->
+    <div id="location-prompt" class="state-screen">
+        <div class="prompt-card glass">
+            <div class="app-logo">🌌</div>
+            <h1 class="app-name">Aura</h1>
+            <p class="app-tag" data-i18n="tagline"></p>
+            <p class="prompt-sub" data-i18n="locationSubtitle"></p>
+            <button id="get-weather-btn" class="btn-primary" data-i18n="getMyWeather"></button>
+        </div>
+    </div>
+
+    <!-- ── Loading ── -->
+    <div id="loading" class="state-screen hidden">
+        <div class="loader-ring"></div>
+        <p class="loader-text" data-i18n="fetching"></p>
+    </div>
+
+    <!-- ── Error ── -->
+    <div id="error" class="state-screen hidden">
+        <div class="error-card glass">
+            <span class="error-emoji">⚠️</span>
+            <p id="error-msg"></p>
+            <button id="retry-btn" class="btn-secondary" data-i18n="retry"></button>
+        </div>
+    </div>
+
+    <!-- ── Weather ── -->
+    <div id="weather" class="hidden">
+
+        <!-- Hero -->
+        <section class="hero glass">
+            <div class="hero-top">
+                <div id="location-name" class="location-name"></div>
+                <div class="hero-actions">
+                    <span id="last-updated" class="last-updated"></span>
+                    <button id="save-btn" class="btn-icon save-btn" title="Save to favorites">♡</button>
+                    <button id="refresh-btn" class="btn-icon" title="Refresh">↻</button>
+                </div>
+            </div>
+            <div class="hero-body">
+                <div class="hero-left">
+                    <div id="current-temp" class="current-temp"></div>
+                    <div id="current-condition" class="current-condition"></div>
+                </div>
+                <div class="hero-right">
+                    <div id="current-emoji" class="current-emoji"></div>
+                </div>
+            </div>
+            <p id="mood-line" class="mood-line"></p>
+            <div id="current-stats" class="current-stats"></div>
+            <div id="current-extras" class="current-extras"></div>
+        </section>
+
+        <!-- Sky Timeline scrubber -->
+        <section class="scrubber glass">
+            <div class="scrub-head">
+                <h2 class="section-label scrub-label" data-i18n="skyTimeline"></h2>
+                <button id="scrub-live" class="scrub-live-btn" data-i18n="live"></button>
+            </div>
+            <div class="scrub-stage">
+                <button id="scrub-play" class="scrub-play" title="Play time-lapse">▶</button>
+                <div class="scrub-readout">
+                    <span id="scrub-emoji" class="scrub-emoji"></span>
+                    <div class="scrub-readout-text">
+                        <div id="scrub-time" class="scrub-time"></div>
+                        <div id="scrub-detail" class="scrub-detail"></div>
+                    </div>
+                    <div id="scrub-temp" class="scrub-temp"></div>
+                </div>
+            </div>
+            <input id="scrub-range" class="scrub-range" type="range" min="0" max="23" value="0" step="1">
+            <div id="scrub-axis" class="scrub-axis"></div>
+        </section>
+
+        <!-- Hourly -->
+        <section class="section-block">
+            <h2 class="section-label" data-i18n="nextHours"></h2>
+            <div id="hourly" class="hourly-scroll"></div>
+        </section>
+
+        <!-- 7-day -->
+        <section class="section-block">
+            <h2 class="section-label" data-i18n="sevenDay"></h2>
+            <div id="forecast" class="forecast-list"></div>
+        </section>
+
+        <footer class="credit">
+            <span data-i18n="poweredBy"></span> · <span class="credit-name">Aura</span>
+        </footer>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
